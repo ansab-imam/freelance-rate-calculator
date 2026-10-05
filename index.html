@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freelance Rate Calculator</title>
+  <meta name="description" content="Work out the hourly and day rate you need to charge as a freelancer, after tax, expenses and platform fees.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Freelance Rate Calculator</h1>
+    <p>Start from what you want to take home and work back to the rate you need to charge. Everything runs in your browser.</p>
+  </header>
+
+  <main class="layout">
+    <form id="calc-form" class="panel" novalidate>
+      <section aria-labelledby="income-heading">
+        <div class="section-head">
+          <h2 id="income-heading">Income and costs</h2>
+          <label class="inline-field">
+            <span>Currency</span>
+            <select id="currency">
+              <option value="USD">USD</option>
+              <option value="GBP">GBP</option>
+              <option value="EUR">EUR</option>
+              <option value="PKR">PKR</option>
+              <option value="INR">INR</option>
+              <option value="AUD">AUD</option>
+              <option value="CAD">CAD</option>
+            </select>
+          </label>
+        </div>
+        <div class="segmented" role="radiogroup" aria-label="Enter amounts per">
+          <label><input type="radio" name="period" value="year" checked> Per year</label>
+          <label><input type="radio" name="period" value="month"> Per month</label>
+        </div>
+        <div class="grid">
+          <label class="field"><span>Take-home income you want</span><input id="takeHome" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label class="field"><span>Business expenses</span><input id="expenses" type="number" min="0" step="any" inputmode="decimal"><small>Software, equipment, internet, coworking</small></label>
+          <label class="field"><span>Tax rate (%)</span><input id="taxRate" type="number" min="0" max="99" step="any" inputmode="decimal"><small>Your rough effective rate</small></label>
+          <label class="field"><span>Platform fee (%)</span><input id="feeRate" type="number" min="0" max="99" step="any" inputmode="decimal"><small>Marketplace or payment fees, 0 if none</small></label>
+        </div>
+      </section>
+
+      <section aria-labelledby="time-heading">
+        <h2 id="time-heading">Time</h2>
+        <div class="grid">
+          <label class="field"><span>Billable hours per week</span><input id="hoursPerWeek" type="number" min="0" max="168" step="any" inputmode="decimal"><small>Paid client work only, not admin or sales</small></label>
+          <label class="field"><span>Working weeks per year</span><input id="weeksPerYear" type="number" min="0" max="52" step="any" inputmode="decimal"><small>52 minus holidays and sick days</small></label>
+          <label class="field"><span>Hours in a working day</span><input id="hoursPerDay" type="number" min="0" max="24" step="any" inputmode="decimal"><small>Used for the day rate</small></label>
+        </div>
+      </section>
+
+      <section aria-labelledby="quote-heading">
+        <h2 id="quote-heading">Quote a project <span class="optional">optional</span></h2>
+        <div class="grid">
+          <label class="field"><span>Estimated hours</span><input id="quoteHours" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label class="field"><span>Buffer (%)</span><input id="quoteBuffer" type="number" min="0" max="500" step="any" inputmode="decimal"><small>For revisions, calls and scope creep</small></label>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="reset">Reset</button>
+      </div>
+    </form>
+
+    <aside class="panel results" aria-live="polite">
+      <p id="error" class="error" hidden></p>
+      <div id="output">
+        <section>
+          <h2>You need to charge</h2>
+          <p class="big"><span id="hourly">–</span><span class="unit"> / hour</span></p>
+          <dl class="stats">
+            <div><dt>Day rate</dt><dd id="daily">–</dd></div>
+            <div><dt>Week rate</dt><dd id="weekly">–</dd></div>
+            <div><dt>Invoice per month</dt><dd id="monthly">–</dd></div>
+            <div><dt>Billable hours a year</dt><dd id="hours">–</dd></div>
+          </dl>
+        </section>
+        <section>
+          <h3>Where a year of invoices goes</h3>
+          <table class="breakdown">
+            <tbody>
+              <tr><th scope="row">Take-home</th><td id="b-takeHome">–</td></tr>
+              <tr><th scope="row">Tax</th><td id="b-tax">–</td></tr>
+              <tr><th scope="row">Expenses</th><td id="b-expenses">–</td></tr>
+              <tr><th scope="row">Platform fees</th><td id="b-fees">–</td></tr>
+              <tr class="total"><th scope="row">Total invoiced</th><td id="b-invoiced">–</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section id="quote-result" hidden>
+          <h3>Project quote</h3>
+          <table class="breakdown">
+            <tbody>
+              <tr><th scope="row">Hours × rate</th><td id="q-base">–</td></tr>
+              <tr><th scope="row">Buffer</th><td id="q-buffer">–</td></tr>
+              <tr class="total"><th scope="row">Quote</th><td id="q-total">–</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <button type="button" class="btn" id="copy">Copy summary</button>
+        <p id="copy-status" class="muted" role="status"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="rate.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

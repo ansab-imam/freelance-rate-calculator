@@ -1,0 +1,15 @@
+{
+  "name": "freelance-rate-calculator",
+  "version": "1.0.0",
+  "description": "Work out the hourly and day rate you need to charge as a freelancer, after tax, expenses and platform fees.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ansab-imam/freelance-rate-calculator.git"
+  },
+  "author": "ansab-imam",
+  "license": "MIT"
+}
