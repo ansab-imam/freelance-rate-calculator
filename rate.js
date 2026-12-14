@@ -37,6 +37,8 @@
     const annualExpenses = expenses * perYear;
     const billableHours = hoursPerWeek * weeksPerYear;
     if (billableHours <= 0) throw new RangeError('Billable hours must be more than zero');
+    // A blank day length falls back to 8, but an explicit 0 would quietly show a day rate of 0.
+    if (hoursPerDay <= 0) throw new RangeError('Hours in a working day must be more than zero');
 
     const preTaxProfit = annualTakeHome / (1 - taxRate / 100);
     const tax = preTaxProfit - annualTakeHome;

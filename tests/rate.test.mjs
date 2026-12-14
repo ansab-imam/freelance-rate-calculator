@@ -54,6 +54,13 @@ test('rejects zero billable hours', () => {
   assert.throws(() => calculateRate({ ...base, hoursPerWeek: 0 }), /more than zero/);
 });
 
+test('hours in a working day: blank falls back to 8, zero is rejected', () => {
+  assert.equal(calculateRate({ ...base, hoursPerDay: '' }).daily, 320);
+  assert.equal(calculateRate({ ...base, hoursPerDay: 6 }).daily, 240);
+  assert.throws(() => calculateRate({ ...base, hoursPerDay: 0 }), /Hours in a working day must be more than zero/);
+  assert.throws(() => calculateRate({ ...base, hoursPerDay: '0' }), /Hours in a working day must be more than zero/);
+});
+
 test('rejects negative and out-of-range input', () => {
   assert.throws(() => calculateRate({ ...base, takeHome: -1 }), /cannot be negative/);
   assert.throws(() => calculateRate({ ...base, taxRate: 100 }), /cannot be more than/);

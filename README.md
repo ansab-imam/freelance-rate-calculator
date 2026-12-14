@@ -52,7 +52,7 @@ Requires Node.js 20 or newer. There are no dependencies to install.
 npm test
 ```
 
-Tests use Node's built-in `node:test` runner and cover tax, expenses and fees on their own and combined, monthly vs yearly input, the project quote, and rejection of negative, out-of-range or invalid input.
+Tests use Node's built-in `node:test` runner and cover tax, expenses and fees on their own and combined, monthly vs yearly input, the project quote, the default and zero-hour cases for the day rate, and rejection of negative, out-of-range or invalid input.
 
 ## Project structure
 
